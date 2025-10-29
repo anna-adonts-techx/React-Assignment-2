@@ -1,0 +1,118 @@
+/* src/App.css */
+
+/* --- General & Responsiveness --- */
+
+
+body {
+    transition: background-color 0.3s, color 0.3s;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    justify-content: center;
+}
+
+.todo-app-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s;
+}
+
+/* --- Theme Styling (Light Mode is Default) --- */
+.light {
+    background-color: #f4f7f6;
+    color: #333;
+}
+.light .todo-app-container {
+    background: #fff;
+    border: 1px solid #ddd;
+}
+.light button, .light input, .light select {
+    background-color: #eee;
+    color: #333;
+    border: 1px solid #ccc;
+}
+
+/* --- Dark Mode Styling --- */
+.dark {
+    background-color: #1a202c;
+    color: #e2e8f0;
+}
+.dark .todo-app-container {
+    background: #2d3748;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+.dark button, .dark input, .dark select {
+    background-color: #4a5568;
+    color: #e2e8f0;
+    border: 1px solid #4a5568;
+}
+
+/* --- Form and Filters --- */
+.todo-form, .filter-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap; /* Responsive wrap */
+}
+.todo-form input { flex-grow: 1; padding: 10px; }
+.filter-bar button { padding: 8px 15px; cursor: pointer; }
+.filter-bar button.active { font-weight: bold; }
+
+/* --- Todo Item Styling --- */
+.todo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+.task-title {
+    cursor: pointer;
+    flex-grow: 1;
+    margin-right: 10px;
+}
+.todo-item.completed .task-title {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.actions button {
+    margin-left: 5px;
+    padding: 5px 10px;
+}
+
+/* --- Priority Visuals --- */
+.low { border-left: 5px solid #38a169; /* Green */ }
+.medium { border-left: 5px solid #ecc94b; /* Yellow */ }
+.high { border-left: 5px solid #e53e3e; /* Red */ }
+
+/* --- Mobile View Adjustments --- */
+@media (max-width: 600px) {
+    .todo-app-container {
+        margin: 20px 10px;
+        padding: 15px;
+    }
+    .todo-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .actions {
+        margin-top: 10px;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+    }
+    .todo-form {
+        flex-direction: column;
+    }
+    .todo-form button, .todo-form input, .todo-form select {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
